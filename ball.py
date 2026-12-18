@@ -14,5 +14,14 @@ class Ball(Turtle):
         new_ycor = self.ycor() + self.ycor_move
         self.goto(new_xcor, new_ycor)
 
-    def bounce(self):
+    def collides_wall(self):
+        if self.ycor() > 280 or self.ycor() < -280:
+            return True
+        else:
+            return False
+
+    def bounce_y(self):
         self.ycor_move *= -1
+
+    def bounce_x(self):
+        self.xcor_move *= -1
